@@ -1,0 +1,555 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "./tailwind-theme.css";
+@import "./typography.css";
+
+:root {
+  --font-display: 'DIN Alternate', 'Bahnschrift', 'Avenir Next Condensed', sans-serif;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+button {
+  font: inherit;
+}
+
+.vulcan-shell {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--background);
+}
+
+.video-stage {
+  position: relative;
+  isolation: isolate;
+  width: min(100vw, 177.7778vh);
+  max-height: 100vh;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--background);
+}
+
+.stage-poster,
+.stage-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+}
+
+.stage-poster {
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 140ms linear;
+}
+
+.stage-poster[data-visible='true'] {
+  opacity: 1;
+}
+
+.stage-video {
+  z-index: 1;
+  opacity: 0;
+  transform: none;
+  filter: none;
+  will-change: opacity;
+  transition: opacity 100ms linear;
+}
+
+.energy-flash {
+  position: fixed;
+  inset: 0;
+  z-index: 16;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 165ms ease-out;
+  background:
+    radial-gradient(circle at 50% 52%, color-mix(in srgb, var(--primary) 62%, transparent), color-mix(in srgb, var(--primary) 24%, transparent) 44%, transparent 72%),
+    repeating-linear-gradient(0deg, color-mix(in srgb, var(--primary) 9%, transparent) 0 1px, transparent 1px 4px);
+  mix-blend-mode: screen;
+}
+
+.energy-flash[data-on='true'] {
+  opacity: 1;
+  transition-duration: 60ms;
+}
+
+.ui-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  font-family: var(--font-mono);
+}
+
+.ui-layer[data-pure='true'] {
+  display: none;
+}
+
+.identity-panel {
+  position: absolute;
+  top: 26px;
+  left: 30px;
+  width: 236px;
+  padding-left: 15px;
+  border-left: 2px solid var(--primary);
+  text-shadow: 0 1px 12px var(--background);
+}
+
+.hud-eyebrow {
+  display: block;
+  color: var(--muted-foreground);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+}
+
+.form-identity {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.form-identity strong {
+  font-family: var(--font-display);
+  color: var(--foreground);
+  font-size: 34px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1;
+}
+
+.form-identity span {
+  color: var(--primary);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+}
+
+.energy-row,
+.system-readout {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.energy-row {
+  margin-top: 17px;
+  color: var(--muted-foreground);
+  font-size: 9px;
+  letter-spacing: 0.16em;
+}
+
+.energy-track,
+.lock-track {
+  overflow: hidden;
+  background: color-mix(in srgb, var(--foreground) 14%, transparent);
+}
+
+.energy-track {
+  height: 3px;
+  margin-top: 6px;
+}
+
+.energy-track span,
+.lock-track span {
+  display: block;
+  height: 100%;
+  background: var(--primary);
+  box-shadow: 0 0 12px var(--primary);
+  transition: width 100ms linear;
+}
+
+.system-readout {
+  margin-top: 8px;
+  color: var(--muted-foreground);
+  font-size: 8px;
+  letter-spacing: 0.08em;
+}
+
+.control-panel {
+  position: absolute;
+  top: 24px;
+  right: 28px;
+  display: flex;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--background) 88%, transparent);
+  pointer-events: auto;
+}
+
+.hud-button {
+  height: 36px !important;
+  gap: 7px !important;
+  padding: 0 12px !important;
+  border-right: 1px solid var(--border) !important;
+  border-radius: 0 !important;
+  color: var(--muted-foreground) !important;
+  font-family: var(--font-mono) !important;
+  font-size: 10px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.04em;
+}
+
+.hud-button:last-child {
+  border-right: 0 !important;
+}
+
+.hud-button:hover,
+.hud-button[aria-pressed='true'] {
+  color: var(--primary) !important;
+  background: color-mix(in srgb, var(--primary) 8%, transparent) !important;
+}
+
+.hud-button svg {
+  width: 14px;
+  height: 14px;
+  stroke-width: 1.5;
+}
+
+.hud-button kbd {
+  color: var(--primary);
+  font-size: 9px;
+}
+
+.form-dock {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(150px, 182px));
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--background) 90%, transparent);
+  transform: translateX(-50%);
+  pointer-events: auto;
+}
+
+.form-button {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 11px;
+  min-height: 58px;
+  padding: 9px 12px;
+  border: 0;
+  border-right: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted-foreground);
+  text-align: left;
+  cursor: pointer;
+  transition: color 140ms ease, background-color 140ms ease;
+}
+
+.form-button:last-child {
+  border-right: 0;
+}
+
+.form-button::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  background: var(--primary);
+  content: '';
+  opacity: 0;
+}
+
+.form-button:hover,
+.form-button[data-active='true'],
+.form-button[data-pending='true'] {
+  color: var(--foreground);
+  background: color-mix(in srgb, var(--primary) 7%, transparent);
+}
+
+.form-button[data-active='true']::after,
+.form-button[data-pending='true']::after {
+  opacity: 1;
+}
+
+.form-button[data-pending='true']::after {
+  animation: link-pulse 700ms ease-in-out infinite alternate;
+}
+
+.form-index {
+  color: var(--primary);
+  font-size: 10px;
+}
+
+.form-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.form-copy strong {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+
+.form-copy small {
+  color: var(--muted-foreground);
+  font-size: 8px;
+  letter-spacing: 0.06em;
+}
+
+.form-button kbd {
+  display: grid;
+  width: 19px;
+  height: 19px;
+  place-items: center;
+  border: 1px solid var(--border);
+  color: var(--muted-foreground);
+  font-size: 9px;
+}
+
+.hand-radar {
+  position: absolute;
+  right: 28px;
+  bottom: 104px;
+  width: 272px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--background) 88%, transparent);
+}
+
+.hand-radar::before,
+.hand-radar::after {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  content: '';
+  pointer-events: none;
+}
+
+.hand-radar::before {
+  top: -1px;
+  left: -1px;
+  border-top: 1px solid var(--primary);
+  border-left: 1px solid var(--primary);
+}
+
+.hand-radar::after {
+  right: -1px;
+  bottom: -1px;
+  border-right: 1px solid var(--primary);
+  border-bottom: 1px solid var(--primary);
+}
+
+.camera-feed-offstage {
+  position: fixed;
+  top: 0;
+  left: -10000px;
+  width: 2px;
+  height: 2px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.radar-heading,
+.radar-readout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.radar-heading {
+  color: var(--foreground);
+  font-size: 10px;
+  letter-spacing: 0.15em;
+}
+
+.radar-status {
+  color: var(--muted-foreground);
+  font-size: 8px;
+  letter-spacing: 0.08em;
+}
+
+.radar-status[data-status='active'] {
+  color: var(--primary);
+}
+
+.radar-status[data-status='error'] {
+  color: var(--destructive);
+}
+
+.radar-field {
+  position: relative;
+  height: 122px;
+  margin: 10px 0 8px;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.radar-field canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.radar-empty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: color-mix(in srgb, var(--muted-foreground) 60%, transparent);
+  font-size: 8px;
+  letter-spacing: 0.12em;
+}
+
+.radar-readout {
+  min-height: 14px;
+  color: var(--primary);
+  font-size: 9px;
+  letter-spacing: 0.05em;
+}
+
+.radar-readout span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lock-track {
+  height: 2px;
+  margin-top: 7px;
+}
+
+.system-message {
+  position: absolute;
+  bottom: 98px;
+  left: 50%;
+  max-width: min(520px, 70vw);
+  padding: 8px 12px;
+  border: 1px solid var(--destructive);
+  background: var(--background);
+  color: var(--foreground);
+  font-size: 10px;
+  transform: translateX(-50%);
+}
+
+@keyframes link-pulse {
+  from { opacity: 0.3; }
+  to { opacity: 1; }
+}
+
+@media (max-width: 1080px) {
+  .control-panel {
+    flex-direction: column;
+  }
+
+  .hud-button {
+    justify-content: flex-start !important;
+    border-right: 0 !important;
+    border-bottom: 1px solid var(--border) !important;
+  }
+
+  .hud-button:last-child {
+    border-bottom: 0 !important;
+  }
+
+  .form-dock {
+    grid-template-columns: repeat(4, minmax(122px, 1fr));
+    width: min(680px, calc(100vw - 40px));
+  }
+
+  .hand-radar {
+    bottom: 96px;
+    width: 230px;
+  }
+}
+
+@media (max-width: 720px) {
+  .identity-panel {
+    top: 18px;
+    left: 18px;
+    transform: scale(0.86);
+    transform-origin: top left;
+  }
+
+  .control-panel {
+    top: 16px;
+    right: 16px;
+  }
+
+  .hud-button {
+    width: 38px !important;
+    padding: 0 11px !important;
+    overflow: hidden;
+    color: transparent !important;
+    gap: 0 !important;
+  }
+
+  .hud-button svg {
+    flex: 0 0 14px;
+    color: var(--muted-foreground);
+  }
+
+  .hud-button kbd {
+    display: none;
+  }
+
+  .hand-radar {
+    right: 16px;
+    bottom: 86px;
+    width: 190px;
+  }
+
+  .radar-field {
+    height: 90px;
+  }
+
+  .form-dock {
+    bottom: 14px;
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .form-button {
+    grid-template-columns: 1fr auto;
+    min-height: 48px;
+    padding: 7px 9px;
+  }
+
+  .form-index,
+  .form-copy small {
+    display: none;
+  }
+
+  .form-copy strong {
+    font-size: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .form-button,
+  .energy-track span,
+  .lock-track span {
+    transition: none;
+  }
+
+  .form-button[data-pending='true']::after {
+    animation: none;
+  }
+}
